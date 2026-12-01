@@ -87,32 +87,11 @@ Authentic code excerpts extracted from the private implementation:
 
 ---
 
-## 8. Testing & Validation
-All **56 automated tests** (49 backend + 7 frontend) and live HTTP/WebSocket checks passed in the private implementation suite.  
-See [testing/test-scenarios.md](testing/test-scenarios.md) and [testing/validation-results.md](testing/validation-results.md).
-
----
-
-## 9. Limitations & Future Improvements
+## 8. Limitations & Future Improvements
 - **Simulated Inputs:** `smartdrive-3d` evaluates simulated 3D vehicle physics (`SIMULATED_3D_PHYSICS`) and controllable DMS/road-context overrides (`SIMULATED_DMS_STATE`) rather than live physical camera, LiDAR, or CAN-bus hardware.
 - **Advisory Only:** The system never commands steering, throttle, or braking actuators.
 - **Future Work:** Stream live webcam PERCLOS and YOLOv8 detections directly into the 3D backend over WebSocket.
 
 ---
 
-## 10. Repository Structure
-```text
-├── README.md                  # Portfolio overview & engineering summary
-├── LICENSE                    # MIT License (SahaScripts)
-├── docs/                      # Detailed subsystem & architecture documentation
-├── diagrams/                  # Mermaid (.mmd) sources & rendered PNG diagrams
-├── implementation/            # Selected authentic code excerpts by subsystem
-├── screenshots/               # Real captures from the running SMARTDRIVE 3D app
-└── testing/                   # Simulated test scenarios & validation results
-```
 
----
-
-## 11. Private Implementation Reference & Author
-- **Author:** [SahaScripts](https://github.com/SahaScripts)
-- **Private Full-Source Repository:** Maintained privately by `SahaScripts` (this public repository contains curated architecture docs, diagrams, screenshots, and representative code excerpts).
