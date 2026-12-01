@@ -1,0 +1,13 @@
+flowchart TD
+    FRAME["Camera Frame"] --> FACE["Haar Cascade\nFace Detection"]
+    FACE -->|No Face > 1.8s| DIST["DISTRACTED / NO FACE\n(Risk Level 2)"]
+    FACE -->|Face Found| ROI["Upper Face Eye ROI\n(Haar Eye Cascade)"]
+    ROI --> OPEN{"Eyes Detected?"}
+    OPEN -->|Yes| RESET["eyes_open = True\nUpdate Blink Rate (BPM)"]
+    OPEN -->|No| CLOSED["eyes_open = False\nTrack consecutive_closed_duration"]
+    RESET --> PERC["Compute Rolling PERCLOS\n(closed_samples / window * 100%)"]
+    CLOSED --> PERC
+    PERC --> EVAL{"Safety Thresholds"}
+    EVAL -->|"closed >= 1.5s OR PERCLOS >= 65%"| CRIT["CRITICAL MICROSLEEP\n(Risk Level 2)"]
+    EVAL -->|"closed >= 0.75s OR PERCLOS >= 35%"| DROWSY["DROWSY / FATIGUE\n(Risk Level 1)"]
+    EVAL -->|"Below Thresholds"| ALERT["ALERT\n(Risk Level 0)"]

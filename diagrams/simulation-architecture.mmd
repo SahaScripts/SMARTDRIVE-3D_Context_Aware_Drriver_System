@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph Engine["SimulationEngine (10 Hz)"]
+        EGO["OurVehicle\n(L=4.6m, W=1.85m, Lane 1-5)"]
+        TRAFFIC["9 Independent Vehicles\n(truck, suv, sedan, sport)"]
+        AI["Dynamic Speed AI\n(Car-Following + Staggered Cruise)"]
+        ENV["OvertakingEnvironmentContext\n(Lanes, Width, Visibility, DMS)"]
+        TRAFFIC <--> AI
+    end
+
+    subgraph Evaluators["Authoritative Calculators"]
+        DC["DistanceCalculator"]
+        WE["WarningEngine"]
+        OA["OvertakingAssessor"]
+    end
+
+    subgraph Transport["API & Real-Time Sync"]
+        REST["Express REST (/api/*)"]
+        WS["Socket.IO (simulation:state)"]
+    end
+
+    subgraph Cockpit["React Three Fiber UI (:5180)"]
+        H3D["HighwayScene (3D)"]
+        RP["NearbyVehiclesPanel"]
+        OP["OvertakingPanel"]
+        DG["DistanceGraph"]
+    end
+
+    Engine --> Evaluators --> Transport --> Cockpit

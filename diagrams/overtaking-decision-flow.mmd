@@ -1,0 +1,13 @@
+flowchart TD
+    START["OvertakingAssessor.evaluate()"] --> LEAD["1. Leading Vehicle Detection\n(Same Lane, 0.5m < y <= 120m)"]
+    LEAD --> KIN["2. 2-Phase Passing Kinematics\na=1.5 m/s^2, returnGap=max(8m, 0.6*v_L)\nt_overtake & D_required"]
+    KIN --> LANE["3. Evaluate Candidate Passing Lanes\n(Left / Right adjacent)"]
+    LANE --> GEOM{"Single Lane OR\nClearance < 2.95m?"}
+    GEOM -->|Yes| BLK["BLOCKED\n(Insufficient Geometry / Clearance)"]
+    GEOM -->|No| OBS{"Alongside / Fast Rear /\nObstacle / Close Oncoming /\nPothole?"}
+    OBS -->|Yes| BLK2["BLOCKED\n(Physical Path Obstructed)"]
+    OBS -->|No| LEADCHK{"Lead Vehicle Exists\n& Driver ALERT?"}
+    LEADCHK -->|No| NOTADV1["NOT ADVISED\n(No Lead or Driver Impaired)"]
+    LEADCHK -->|Yes| FWD{"Forward Distance >= D_required\n& Straight Road?"}
+    FWD -->|No| NOTADV2["NOT ADVISED\n(Insufficient Sight / Distance)"]
+    FWD -->|Yes| ADV["ADVISABLE\n(Feasible Under Current Inputs)"]

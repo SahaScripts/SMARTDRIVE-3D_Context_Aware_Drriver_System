@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph OS["Bare-Metal IA-32 OS & RTOS Layer"]
+        PIT["100 Hz PIT Timer Interrupt\n(timer.c / timer_interrupt.asm)"]
+        SCHED["Cooperative Round-Robin\nScheduler (scheduler.c)"]
+        IPC["Ring-Buffer IPC + xchgl\nSpinlocks (ipc.c / sync.c)"]
+        PIT --> SCHED --> IPC
+    end
+
+    subgraph DMS["Driver Monitoring & Baselines"]
+        CAM["Eye Tracker (PERCLOS)\n(eye_tracker.py)"]
+        BASE["Personalized Baseline\n(baseline.py)"]
+        CAM --> BASE
+    end
+
+    subgraph FUSION["Adaptive Sensor Fusion"]
+        SENS["GPS (HDOP) + OBD-II + IMU"]
+        WFUSE["HDOP-Weighted Speed Fusion\n(sensor_fusion.py)"]
+        SENS --> WFUSE
+    end
+
+    subgraph ADAS["SMARTDRIVE 3D Authoritative Engine (10 Hz)"]
+        SIM["SimulationEngine\n(9 Independent Vehicles)"]
+        DIST["DistanceCalculator\n(Euclidean, TTC, RelPos)"]
+        WARN["WarningEngine\n(Hysteresis State Machine)"]
+        OVT["OvertakingAssessor\n(2-Phase Kinematics & Clearance)"]
+        QUEUE["BoundedEventQueue\n+ SQLite Storage"]
+        SIM --> DIST --> WARN --> QUEUE
+        SIM --> OVT
+    end
+
+    subgraph UI["3D Cockpit & Telemetry HUD (React + Three.js)"]
+        SCENE["HighwayScene (3D WebGL)"]
+        RADAR["NearbyVehiclesPanel"]
+        OVTPANEL["OvertakingPanel"]
+        GRAPH["DistanceGraph"]
+    end
+
+    DMS -->|Driver Alertness| OVT
+    FUSION -->|Fused Velocity| ADAS
+    ADAS -->|Express REST + Socket.IO| UI

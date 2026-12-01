@@ -1,0 +1,13 @@
+flowchart LR
+    T["10 Hz Cyclic Tick\n(SimulationEngine)"] --> U1["Update Ego Vehicle\n(Speed, Brake, Lane X)"]
+    T --> U2["Update 9 Traffic Vehicles\n(Car-Following + Profiles)"]
+    U1 --> DC["DistanceCalculator\n(Euclidean d, TTC, RelPos)"]
+    U2 --> DC
+    DC --> WE["WarningEngine\n(Hysteresis Transition Check)"]
+    WE -->|State Changed| BQ["BoundedEventQueue\n(FIFO Producer-Consumer)"]
+    BQ --> DB["SQLite Database\n(Persistent Event Log)"]
+    U1 --> OA["OvertakingAssessor\n(Kinematics + Lane Eval)"]
+    U2 --> OA
+    DC --> SS["SocketServer\n(simulation:state / vehicles:update)"]
+    OA --> SS
+    SS -->|WebSocket 10 Hz| FE["React Three Fiber UI\n(3D Scene + Radar + Advisor)"]

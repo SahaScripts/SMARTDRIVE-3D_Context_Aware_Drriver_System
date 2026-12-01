@@ -1,0 +1,10 @@
+flowchart TD
+    IN["Ego (x1, y1, v1) & Target (x2, y2, v2, dir)"] --> CALC["DistanceCalculator.calculate()"]
+    CALC --> M["Metrics:\nd = sqrt(dx^2 + dy^2)\nv_rel, TTC, relativePosition"]
+    M --> LANE{"Same Lane?\n(|dx| < 1.8m)"}
+    LANE -->|Yes| SAME["Same-Lane Thresholds\nDanger <= 5.0m | Caution <= 10.0m\n+ TTC <= 2.5s | Hysteresis 0.5m"]
+    LANE -->|No| SIDE["Side-Lane Thresholds\nDanger <= 0.5m | Caution <= 1.0m\nHysteresis 0.1m"]
+    SAME --> TRANS{"Status != prevState?"}
+    SIDE --> TRANS
+    TRANS -->|No| NOOP["No Duplicate Event"]
+    TRANS -->|Yes| EVT["Emit WarningEvent\n-> BoundedEventQueue -> SQLite -> Socket.IO"]

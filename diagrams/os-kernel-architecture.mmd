@@ -1,0 +1,17 @@
+flowchart TD
+    BOOT["Multiboot Entry\n(boot.asm)"] --> KMAIN["kernel_main()\n(kernel.c)"]
+    KMAIN --> INIT["Initialize Subsystems:\nmemory_init, ipc_init, idt_init, timer_init"]
+    INIT --> TASKS["Create Tasks:\nSENSOR | SAFETY | DISPLAY"]
+    TASKS --> LOOP["CPU Interrupt Loop\n(sti + hlt)"]
+
+    PIT["PIT Channel 0\n1193182 / 100 = 100 Hz"] -->|IRQ0| ASM["timer_interrupt\n(pusha, segments, cld)"]
+    ASM --> TH["timer_handler()"]
+    TH --> SCHED["scheduler_tick()\nRound-Robin 0 -> 1 -> 2 -> 0"]
+
+    SCHED --> T1["SENSOR Task"]
+    SCHED --> T2["SAFETY Task"]
+    SCHED --> T3["DISPLAY Task"]
+
+    T1 -->|ipc_send| RING["Circular Ring Buffer\n(IPC_QUEUE_SIZE)"]
+    RING -->|ipc_receive| T2
+    RING <-->|xchgl Atomic Lock| SPIN["spinlock_acquire / release\n(sync.c)"]

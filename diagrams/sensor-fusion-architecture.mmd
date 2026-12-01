@@ -1,0 +1,15 @@
+flowchart LR
+    GPS["GPS Speed\n+ GPS HDOP"] --> W["calculate_weights(gps_hdop)"]
+    OBD["OBD-II Speed"] --> FUSE["fuse_speed()\nWeighted Linear Fusion"]
+    IMU["IMU Speed\n(Butterworth Filtered)"] --> FUSE
+
+    W -->|"HDOP <= 2.0 (HIGH)"| W1["GPS: 0.40 | OBD: 0.40 | IMU: 0.20"]
+    W -->|"2.0 < HDOP <= 5.0 (MEDIUM)"| W2["GPS: 0.25 | OBD: 0.45 | IMU: 0.30"]
+    W -->|"HDOP > 5.0 (LOW)"| W3["GPS: 0.10 | OBD: 0.60 | IMU: 0.30"]
+
+    W1 --> FUSE
+    W2 --> FUSE
+    W3 --> FUSE
+
+    FUSE --> OUT["Fused Speed + Reliability Tag"]
+    OUT --> BASE["DriverBaseline.get_deviation()\n(Personalized Threshold Check)"]
