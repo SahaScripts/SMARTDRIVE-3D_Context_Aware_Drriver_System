@@ -1,8 +1,7 @@
-# SMARTDRIVE 3D — Context-Aware Real-Time Driver Safety System with Personalized Baselines & Adaptive Sensor Fusion
-
 > **Public Engineering Portfolio Repository**  
-> This repository showcases the system architecture, engineering diagrams, technical documentation, selected source-code excerpts, and verified simulation screenshots of **SMARTDRIVE 3D**. The complete proprietary source codebase is maintained in a private repository.
-
+> This repository serves as a public showcase of SMARTDRIVE 3D, highlighting its system architecture, key design decisions, selected implementation excerpts, and technical documentation. The complete source code is maintained in a private repository. For further information or access inquiries, please contact me through my GitHub profile.
+> 
+# SMARTDRIVE 3D — Context-Aware Real-Time Driver Safety System with Personalized Baselines & Adaptive Sensor Fusion
 ![SMARTDRIVE 3D Main Dashboard](screenshots/main-dashboard.png)
 
 ---
